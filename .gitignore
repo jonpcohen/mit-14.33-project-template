@@ -27,6 +27,22 @@ venv/
 *_files/
 *.log
 
+# Paper build intermediates and the example's generated results
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/paper.tex
+paper/paper.pdf
+output/n-observations.txt
+output/mean-price.txt
+output/price-quantity-slope.txt
+output/results-by-product.tex
+output/price-quantity.pdf
+
 # Local weekly audit configuration, reports, and provider logs
 .audit/
 

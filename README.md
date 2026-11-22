@@ -4,6 +4,62 @@ Replace this text with a one-sentence description of the research question.
 
 ## Reproducing the project
 
+The included example generates a synthetic retail panel with a fixed random
+seed and builds a short paper. It needs no downloaded data. Results go in the
+existing `output/` directory, and paper sources and the PDF stay in `paper/`.
+
+To try the example, use a separate copy of this repository. Run these steps
+from that copy, leaving your existing research project in its own folder.
+
+1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and
+   [Quarto](https://quarto.org/docs/get-started/).
+2. Install a TeX distribution for PDF output. If you do not already have one,
+   run `quarto install tinytex`.
+3. From the project root, run `uv sync --locked`, then `bash run_all.sh`.
+   The finished paper is `paper/paper.pdf`.
+
+Open the PDF and find the mean posted price ($5.98). In `code/analyze.py`,
+change the formatting for `mean-price` from `.2f` to `.1f`. Predict what
+will appear in the PDF, then run `bash run_all.sh` again. Check your answer
+against both `output/mean-price.txt` and the rebuilt PDF. Restore `.2f`
+when you finish.
+
+Python 3.11 or newer and Matplotlib are declared in `pyproject.toml`; `uv.lock`
+records the resolved package versions. Quarto and TeX are separate software
+installations, not Python packages. The script checks for the selected build
+tool before running the analysis and stops if a command fails. Do not use an
+older PDF as evidence that a failed run completed.
+
+**LaTeX alternative:** set `PIPELINE="latex"` in `run_all.sh`. Install a TeX
+distribution containing `pdflatex`, `bibtex`, and **`latexmk`** (required; there
+is no fallback). MacTeX includes these tools; on Debian/Ubuntu install
+`latexmk texlive-latex-extra texlive-fonts-recommended`. On Windows, use
+MiKTeX's package manager to install `latexmk`, and install
+[Perl separately](https://miktex.org/kb/fix-script-engine-not-found).
+Check `latexmk --version`, `pdflatex --version`, and `bibtex --version`.
+The script compiles `paper/paper-latex.tex` to the same `paper/paper.pdf`.
+The distinct source filename prevents Quarto from overwriting the LaTeX example.
+
+### Add the workflow to an existing project
+
+1. Copy `paper/paper.qmd` into your project's `paper/` directory if you
+   need a starter. Set the title and author, then replace the example body
+   after the closing `---` with your Google Docs draft. Use your own
+   `paper/references.bib` or remove the `bibliography:` line until it is ready.
+2. Have your analysis write one result to `output/` and link it in the
+   paper. For example, `\stat{mean-age}` reads `output/mean-age.txt`.
+   Build and check that the number appears before linking more results.
+3. If you already have a master script, add the paper build after the
+   analysis (from the project root, `(cd paper && quarto render paper.qmd)`).
+   Otherwise, copy `run_all.sh` and replace the entire body of
+   `run_analysis` with your existing analysis commands in order.
+   Use the environment your project already uses. The example's
+   `pyproject.toml`, `uv.lock`, and `code/analyze.py` belong to the synthetic
+   example.
+
+Each run should overwrite every result the paper reads. Then complete the
+following reproduction documentation for your project.
+
 Document the software requirements, working software/package versions, and the
 single command needed to reproduce the analysis from the documented inputs. A
 master script can call separate cleaning, analysis, and output scripts. Until the

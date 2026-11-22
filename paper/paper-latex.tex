@@ -3,9 +3,9 @@
 \usepackage[round]{natbib}
 \usepackage{graphicx, booktabs, amsmath, hyperref}
 
-% Find every file by name in the paper_output folder
-\makeatletter\def\input@path{{paper_output/}}\makeatother
-\graphicspath{{paper_output/}}
+% Compile from paper/; results stay in the existing output/ directory.
+\makeatletter\def\input@path{{../output/}}\makeatother
+\graphicspath{{../output/}}
 % \stat{name}: the number in name.txt
 \newcommand{\stat}[1]{\input{#1.txt}\unskip}
 % \fig{name}{caption}: name.pdf as a numbered figure
@@ -43,7 +43,8 @@ Figure \ref{fig:price-quantity} plots quantity against posted price.
 \fig{price-quantity}{Quantity sold against posted price, with an ordinary least squares fit.}
 
 A one-unit increase in price is associated with a change of
-\stat{price-quantity-slope} units sold, in the spirit of \citet{stigler1961economics}.
+\stat{price-quantity-slope} units sold. This is a descriptive association
+in generated data, not a causal estimate.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
