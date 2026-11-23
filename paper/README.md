@@ -8,7 +8,7 @@ generated results directly from `../output/`. Keep your existing results there.
 
 Run `bash run_all.sh` from the project root to regenerate the analysis and
 produce `paper/paper.pdf`. See the root README for installation and for
-selecting the LaTeX route. The script compiles with `paper/` as its working
+using the LaTeX alternative. The script compiles with `paper/` as its working
 directory, so the relative paths work for both formats.
 
 Do not name your LaTeX source `paper.tex` alongside `paper.qmd`: Quarto uses

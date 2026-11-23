@@ -60,6 +60,22 @@ def main():
     table.extend([r"\bottomrule", r"\end{tabular}"])
     (output / "results-by-product.tex").write_text("\n".join(table) + "\n", encoding="utf-8")
 
+    # The appendix counts observations from the same sample as the regression.
+    n_promoted = sum(row[5] for row in rows)
+    promotion_table = [
+        r"\begin{tabular}{lr}",
+        r"\toprule",
+        r"Promotion status & Observations \\",
+        r"\midrule",
+        f"Promotion & {n_promoted:,} " + r"\\",
+        f"No promotion & {len(rows) - n_promoted:,} " + r"\\",
+        r"\bottomrule",
+        r"\end{tabular}",
+    ]
+    (output / "results-by-promotion.tex").write_text(
+        "\n".join(promotion_table) + "\n", encoding="utf-8"
+    )
+
     fig, ax = plt.subplots(figsize=(6.5, 4))
     ax.scatter(prices, quantities, alpha=0.35, s=12)
     endpoints = [min(prices), max(prices)]
@@ -68,7 +84,7 @@ def main():
     fig.tight_layout()
     fig.savefig(output / "price-quantity.pdf", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
-    print(f"Wrote five paper outputs to {output}")
+    print(f"Wrote paper outputs to {output}")
 
 
 if __name__ == "__main__":

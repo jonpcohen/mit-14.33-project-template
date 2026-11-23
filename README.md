@@ -26,33 +26,42 @@ when you finish.
 
 Python 3.11 or newer and Matplotlib are declared in `pyproject.toml`; `uv.lock`
 records the resolved package versions. Quarto and TeX are separate software
-installations, not Python packages. The script checks for the selected build
-tool before running the analysis and stops if a command fails. Do not use an
+installations, not Python packages. The script runs the analysis and then
+builds the paper. It stops if a command fails. Do not use an
 older PDF as evidence that a failed run completed.
 
-**LaTeX alternative:** set `PIPELINE="latex"` in `run_all.sh`. Install a TeX
+**LaTeX alternative:** install a TeX
 distribution containing `pdflatex`, `bibtex`, and **`latexmk`** (required; there
 is no fallback). MacTeX includes these tools; on Debian/Ubuntu install
 `latexmk texlive-latex-extra texlive-fonts-recommended`. On Windows, use
 MiKTeX's package manager to install `latexmk`, and install
 [Perl separately](https://miktex.org/kb/fix-script-engine-not-found).
 Check `latexmk --version`, `pdflatex --version`, and `bibtex --version`.
-The script compiles `paper/paper-latex.tex` to the same `paper/paper.pdf`.
-The distinct source filename prevents Quarto from overwriting the LaTeX example.
+In `run_all.sh`, keep `cd paper` and replace everything after it with:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error -jobname=paper paper-latex.tex
+```
+
+This builds the same `paper/paper.pdf`.
 
 ### Add the workflow to an existing project
 
-1. Copy `paper/paper.qmd` into your project's `paper/` directory if you
-   need a starter. Set the title and author, then replace the example body
-   after the closing `---` with your Google Docs draft. Use your own
+Keep working in the repository you already use. Open the linked files on
+GitHub and use **Raw** to copy the source you need.
+
+1. Copy [paper.qmd](paper/paper.qmd) into your project's `paper/` directory if
+   you need a starter. Set the title, author, and abstract. Replace the example
+   body above the References heading with your Google Docs draft. Replace or
+   remove the sample appendix. Use your own
    `paper/references.bib` or remove the `bibliography:` line until it is ready.
 2. Have your analysis write one result to `output/` and link it in the
    paper. For example, `\stat{mean-age}` reads `output/mean-age.txt`.
    Build and check that the number appears before linking more results.
 3. If you already have a master script, add the paper build after the
    analysis (from the project root, `(cd paper && quarto render paper.qmd)`).
-   Otherwise, copy `run_all.sh` and replace the entire body of
-   `run_analysis` with your existing analysis commands in order.
+   Otherwise, copy [run_all.sh](run_all.sh) and replace the example analysis
+   line under step 1 with your existing commands in order.
    Use the environment your project already uses. The example's
    `pyproject.toml`, `uv.lock`, and `code/analyze.py` belong to the synthetic
    example.

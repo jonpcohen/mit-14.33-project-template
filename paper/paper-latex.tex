@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[round]{natbib}
+\setcitestyle{aysep={}}
 \usepackage{graphicx, booktabs, amsmath, hyperref}
 
 % Compile from paper/; results stay in the existing output/ directory.
@@ -9,11 +10,17 @@
 % \stat{name}: the number in name.txt
 \newcommand{\stat}[1]{\input{#1.txt}\unskip}
 % \fig{name}{caption}: name.pdf as a numbered figure
-\newcommand{\fig}[2]{\begin{figure}[htbp]\centering
-  \includegraphics[width=0.8\textwidth]{#1.pdf}\caption{#2}\label{fig:#1}\end{figure}}
+\newcommand{\resultnote}[1]{%
+  \if\relax\detokenize{#1}\relax\else
+    \par\smallskip\begin{minipage}{0.8\textwidth}\small\raggedright
+    \textit{Notes.} #1\end{minipage}\fi}
+\newcommand{\fig}[3][]{\begin{figure}[htbp]\centering
+      \caption{#3}\label{fig:#2}\includegraphics[width=0.8\textwidth]{#2.pdf}
+      \resultnote{#1}\end{figure}}
 % \tbl{name}{caption}: name.tex as a numbered table
-\newcommand{\tbl}[2]{\begin{table}[htbp]\centering
-  \caption{#2}\label{tbl:#1}\input{#1.tex}\end{table}}
+\newcommand{\tbl}[3][]{\begin{table}[htbp]\centering
+      \caption{#3}\label{tbl:#2}\input{#2.tex}
+      \resultnote{#1}\end{table}}
 
 \title{Prices, Promotions, and Quantities in a Synthetic Retail Panel}
 \author{A. Student}
@@ -21,32 +28,74 @@
 \begin{document}
 \maketitle
 
+\begin{abstract}
+This paper examines how posted prices relate to quantities sold in a
+synthetic retail panel. We summarize prices and sales by product and fit
+a pooled regression of quantity on price. Higher posted prices are
+associated with fewer units sold.
+\end{abstract}
+
 \section{Introduction}
 
-Building on classic models of consumer search \citep{stigler1961economics}
-and sales \citep{varian1980model}, this paper studies how posted prices
-relate to quantities sold in a synthetic retail panel.
+\citet{stigler1961economics} explains why shoppers may face different prices for
+the same good. Retailers may also vary prices over time through sales
+\citep{varian1980model}. This paper examines how posted prices relate to quantities
+sold in a synthetic retail panel. Section~\ref{sec:data} describes the sample,
+and Section~\ref{sec:price-model} introduces the regression.
 
 \section{Data}
+\label{sec:data}
+
+\subsection{Retail panel}
+\label{sec:retail-panel}
 
 The panel has \stat{n-observations} observations, with an average posted
-price of \$\stat{mean-price}.
+price of \$\stat{mean-price}. Each observation is a product at one store in one week.
+
+\subsection{Summary statistics}
 
 Table \ref{tbl:results-by-product} summarizes the panel by product.
+Appendix \ref{sec:promotion} reports how many observations had a promotion.
 
-\tbl{results-by-product}{Mean price (\$), mean quantity, and promotion rate by product.}
+\tbl[The table averages across store-week observations within each product. Prices are in dollars, quantities are in units sold, and the promotion rate is the share of observations with a promotion.]{results-by-product}{Summary Statistics by Product}
+
+\section{Methods}
+
+\subsection{Price and quantity regression}
+\label{sec:price-model}
+
+We fit the following ordinary least squares regression using the observations
+in Section~\ref{sec:retail-panel}.
+
+\begin{equation}
+  q_i = \alpha + \beta p_i + \varepsilon_i
+  \label{eq:price-quantity}
+\end{equation}
+
+Here $q_i$ is units sold and $p_i$ is the posted price in dollars for observation $i$.
 
 \section{Results}
 
-Figure \ref{fig:price-quantity} plots quantity against posted price.
+\subsection{Estimated price slope}
 
-\fig{price-quantity}{Quantity sold against posted price, with an ordinary least squares fit.}
+Figure \ref{fig:price-quantity} plots the data and fitted line from Equation~\eqref{eq:price-quantity}.
 
-A one-unit increase in price is associated with a change of
-\stat{price-quantity-slope} units sold. This is a descriptive association
-in generated data, not a causal estimate.
+\fig[Each dot is one product at one store in one week. The black line is the ordinary least squares fit across all products and includes weeks with and without promotions.]{price-quantity}{Posted Prices and Quantities Sold}
+
+A one-dollar increase in posted price is associated with a change of
+\stat{price-quantity-slope} units sold.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
+
+\clearpage
+\appendix
+\section{Observations by promotion status}
+\label{sec:promotion}
+
+Table \ref{tbl:results-by-promotion} counts observations with and without
+a promotion in the sample used for the main regression.
+
+\tbl[Counts pool all products, stores, and weeks in the regression sample. Each observation is counted once.]{results-by-promotion}{Regression Sample by Promotion Status}
 
 \end{document}

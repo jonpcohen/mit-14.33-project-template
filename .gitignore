@@ -41,6 +41,7 @@ output/n-observations.txt
 output/mean-price.txt
 output/price-quantity-slope.txt
 output/results-by-product.tex
+output/results-by-promotion.tex
 output/price-quantity.pdf
 
 # Local weekly audit configuration, reports, and provider logs
