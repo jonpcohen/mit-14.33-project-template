@@ -20,7 +20,7 @@ Data files in `data/raw/` and `data/derived/` are ignored by Git by default.
 
 ## Getting started
 
-Follow the [GitHub setup memo](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/github-memo.pdf)
+Follow the [GitHub setup memo](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/github-memo/github-memo.pdf)
 to create and clone your project repository.
 
 To build the example, install [uv](https://docs.astral.sh/uv/getting-started/installation/) and
@@ -53,9 +53,9 @@ command.
 - **Software.** Commit the files a reader needs to recreate your environment
   and record the versions of tools installed separately. Keep the installed
   environment out of Git. If you use a different setup from the example, replace
-  its environment files with your own. The [computational setup memo](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/computational-setup-memo.pdf)
+  its environment files with your own. The [computational setup memo](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/computational-setup-memo/computational-setup-memo.pdf)
   shows how to do this in R or Python.
-- **Paper.** Use the [reproducible paper guide](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/reproducible-paper-guide.pdf)
+- **Paper.** Use the [reproducible paper guide](https://github.com/jonpcohen/mit-14.33-fall-2026/blob/main/docs/notes/reproducible-paper-guide/reproducible-paper-guide.pdf)
   to move your draft from Google Docs into Quarto or LaTeX and link it to your
   generated results. The same steps work in an existing project repository.
 
